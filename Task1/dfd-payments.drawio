@@ -1,0 +1,112 @@
+<mxfile host="65bd71144e">
+    <diagram id="dfd-payments" name="DFD Payments">
+        <mxGraphModel dx="4440" dy="2623" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="patient" value="Пациент" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="-190" y="330" width="180" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="process" value="Принять оплату" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="270" y="315" width="280" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="cashier" value="Кассир" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="790" y="330" width="190" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="onec" value="1С:Бухгалтерия" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=15;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1300" y="325" width="220" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="kkm" value="ККМ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=15;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1330" y="680" width="220" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="accounting" value="Бухгалтерия" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=16;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1840" y="330" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="flow1" value="Пациент -&amp;gt; Принять оплату:&lt;div&gt;идентификатор пациента, услуга, сумма к оплате&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;fontSize=12;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" parent="1" source="patient" target="process" edge="1">
+                    <mxGeometry x="0.0714" y="40" relative="1" as="geometry">
+                        <mxPoint x="1" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="flow2" value="Принять оплату -&amp;gt; Кассир:&lt;div&gt;подтверждение услуги и суммы платежа&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;strokeColor=#82b366;fontSize=12;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" parent="1" source="process" target="cashier" edge="1">
+                    <mxGeometry x="0.0833" y="70" relative="1" as="geometry">
+                        <mxPoint x="1" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="flow3" value="Кассир -&amp;gt; Excel:&lt;div&gt;данные об оплате и пациенте&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;strokeColor=#b85450;fontSize=12;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" parent="1" source="cashier" target="excel" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1070" y="370"/>
+                            <mxPoint x="1070" y="-105"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="flow4" value="Кассир -&amp;gt; 1С:Бухгалтерия:&lt;div&gt;сведения об оплате и услуге&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;strokeColor=#b85450;fontSize=12;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" parent="1" source="cashier" target="onec" edge="1">
+                    <mxGeometry x="0.2903" y="40" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="flow5" value="Кассир -&amp;gt; ККМ:&lt;div&gt;сумма платежа и кассовая операция&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;strokeColor=#b85450;fontSize=12;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" parent="1" source="cashier" target="kkm" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1070" y="370"/>
+                            <mxPoint x="1070" y="725"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="flow6" value="1С:Бухгалтерия -&amp;gt; Бухгалтерия:&lt;div&gt;данные для учёта и отчётности&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;strokeColor=#9673a6;fontSize=12;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" parent="1" source="onec" target="accounting" edge="1">
+                    <mxGeometry x="-0.0175" y="25" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sec1" value="Тег PAYMENT" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff;strokeColor=#ff9900;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="580" y="160" width="170" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec2" value="Шифрование платёжных данных" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff;strokeColor=#ff9900;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="1120" y="120" width="280" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec3" value="Аудит кассовых и учётных операций" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff;strokeColor=#ff9900;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="1710" y="700" width="310" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec4" value="Ограничение доступа по ролям" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff;strokeColor=#ff9900;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="1310" y="-240" width="260" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec5" value="Минимизация дублирования данных" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff;strokeColor=#ff9900;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="1430" y="120" width="300" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec1linka" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;" parent="1" source="sec1" target="process" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec1linkb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" parent="1" source="sec1" target="cashier" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec2linka" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="sec2" target="excel" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec2linkb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;" parent="1" source="sec2" target="onec" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec3linka" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;" parent="1" source="sec3" target="kkm" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec3linkb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" parent="1" source="sec3" target="accounting" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec4linka" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" source="sec4" target="cashier" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec4linkb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;" parent="1" source="sec4" target="accounting" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec5linka" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" parent="1" source="sec5" target="excel" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sec5linkb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeColor=#ff9900;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" source="sec5" target="onec" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="excel" value="Excel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=15;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1300" y="-150" width="220" height="90" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
